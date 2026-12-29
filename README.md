@@ -1,0 +1,27 @@
+# @homebridge-plugins/ecovacs-deebot
+
+The library that [Homebridge Ecovacs](https://github.com/homebridge-plugins/homebridge-ecovacs) uses to talk to Ecovacs Deebot and Yeedi robots.
+
+This is a copy of [ecovacs-deebot.js](https://github.com/mrbungle64/ecovacs-deebot.js) by [Sascha Hölzel (@mrbungle64)](https://github.com/mrbungle64), who did all the hard work. Do you want to use the library in your own project? Then use the original.
+
+## Why there is a copy
+
+The original uses old packages with known security problems. In this copy, `npm audit` finds none.
+
+## What is in it
+
+| Import | Copy of |
+| --- | --- |
+| `@homebridge-plugins/ecovacs-deebot` | `ecovacs-deebot` 0.9.6-beta.12 |
+| `@homebridge-plugins/ecovacs-deebot/alpha` | `ecovacs-deebot` 1.0.0-alpha.23 |
+
+## What we changed
+
+- Newer versions of `axios`, `mqtt` and `@xmldom/xmldom`.
+- `canvas` is not installed. It is only needed to draw maps.
+- `simple-xmpp` is replaced by our own small file, `stable/library/xmpp/simple-xmpp.js`. Older robots need it for their connection.
+- `stable/library/xmpp/client` has the files of `node-xmpp-client` 3.2.0 that we need, without its old packages.
+
+## Licence
+
+[GPL-3.0](LICENSE), like the original. The files in `stable/library/xmpp/client` are from [node-xmpp](https://github.com/xmppjs/xmpp.js), under the MIT licence.
