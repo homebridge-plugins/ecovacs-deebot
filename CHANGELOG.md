@@ -2,6 +2,12 @@
 
 All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented in this file.
 
+## v1.0.1 (2026-12-29)
+
+### Changed
+
+- fix: get every package from npm, so that new npm versions can install the library
+
 ## v1.0.0 (2026-12-29)
 
 ### Changed

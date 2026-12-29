@@ -1,7 +1,7 @@
 'use strict'
 
 var Session = require('./session')
-var core = require('node-xmpp-core')
+var core = require('../../core')
 var JID = core.JID
 var Stanza = core.Stanza
 var Element = core.Element

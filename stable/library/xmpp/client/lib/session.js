@@ -2,7 +2,7 @@
 
 var tls = require('tls')
 var EventEmitter = require('events').EventEmitter
-var core = require('node-xmpp-core')
+var core = require('../../core')
 var inherits = core.inherits
 var Connection = core.Connection
 var JID = core.JID

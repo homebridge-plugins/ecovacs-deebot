@@ -1,7 +1,7 @@
 'use strict'
 
 var Mechanism = require('./mechanism')
-var inherits = require('node-xmpp-core').inherits
+var inherits = require('../../../core').inherits
 
 /**
  * @see http://tools.ietf.org/html/rfc4505

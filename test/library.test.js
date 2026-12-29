@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
 import { describe, expect, it } from 'vitest'
@@ -20,5 +21,12 @@ describe('the two copies', () => {
     const { dependencies } = require(`${NAME}/package.json`)
     expect(Object.keys(dependencies)).not.toContain('canvas')
     expect(require(`${NAME}/stable/library/tools.js`).isCanvasModuleAvailable()).toBe(false)
+  })
+
+  // New npm versions refuse a package that has to come from somewhere else
+  it('gets every package from npm', () => {
+    const { packages } = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'))
+    const elsewhere = Object.values(packages).filter(x => x.resolved && !x.resolved.startsWith('https://registry.npmjs.org/'))
+    expect(elsewhere).toEqual([])
   })
 })

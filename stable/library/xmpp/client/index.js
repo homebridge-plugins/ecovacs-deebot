@@ -2,7 +2,7 @@
 
 var Client = require('./lib/Client')
 var SASL = require('./lib/sasl')
-var core = require('node-xmpp-core')
+var core = require('../core')
 
 module.exports = Client
 module.exports.Client = Client

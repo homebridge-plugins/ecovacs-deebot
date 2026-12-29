@@ -21,7 +21,8 @@ The original uses old packages with known security problems. In this copy, `npm 
 - `canvas` is not installed. It is only needed to draw maps.
 - `simple-xmpp` is replaced by our own small file, `stable/library/xmpp/simple-xmpp.js`. Older robots need it for their connection.
 - `stable/library/xmpp/client` has the files of `node-xmpp-client` 3.2.0 that we need, without its old packages.
+- `stable/library/xmpp/core` has the files of `node-xmpp-core` 5.0.9 and `reconnect-core`. The original gets one of them from GitHub and not from npm, and new npm versions refuse that.
 
 ## Licence
 
-[GPL-3.0](LICENSE), like the original. The files in `stable/library/xmpp/client` are from [node-xmpp](https://github.com/xmppjs/xmpp.js), under the MIT licence.
+[GPL-3.0](LICENSE), like the original. The files in `stable/library/xmpp/client` and `stable/library/xmpp/core` are from [node-xmpp](https://github.com/xmppjs/xmpp.js) and [reconnect-core](https://github.com/juliangruber/reconnect-core), under the MIT licence.

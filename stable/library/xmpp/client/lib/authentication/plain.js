@@ -1,6 +1,6 @@
 'use strict'
 
-var inherits = require('node-xmpp-core').inherits
+var inherits = require('../../../core').inherits
 var Mechanism = require('./mechanism')
 
 function Plain () {}

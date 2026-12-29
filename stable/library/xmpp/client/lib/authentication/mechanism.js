@@ -9,7 +9,7 @@
  * - authServer: takes a stanza and extracts the information
  */
 
-var inherits = require('node-xmpp-core').inherits
+var inherits = require('../../../core').inherits
 var EventEmitter = require('events').EventEmitter
 
 // Mechanisms
