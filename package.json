@@ -1,6 +1,6 @@
 {
   "name": "@homebridge-plugins/ecovacs-deebot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Library for Ecovacs Deebot and Yeedi robots, used by the Homebridge Ecovacs plugin",
   "publishConfig": {
     "access": "public"
