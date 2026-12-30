@@ -22,6 +22,7 @@ The original uses old packages with known security problems. In this copy, `npm 
 ## What we changed
 
 - Newer versions of `axios`, `mqtt` and `@xmldom/xmldom`.
+- The connection to the robots checks the certificate of the server. Ecovacs signs it with a CA of its own, so there is a copy of that one in `stable/library/ecovacsCa.js`. This is not possible for older robots, which use XMPP: their server has a certificate that ended in 2019.
 - `canvas` is not installed. It is only needed to draw maps.
 - `simple-xmpp` is replaced by our own small file, `stable/library/xmpp/simple-xmpp.js`. Older robots need it for their connection.
 - `stable/library/xmpp/client` has the files of `node-xmpp-client` 3.2.0 that we need, without its old packages.

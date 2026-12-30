@@ -4,6 +4,7 @@ const Ecovacs = require('./ecovacs');
 const tools = require('./tools');
 const constants = require('./constants');
 const axios = require("axios").default;
+const ecovacsCa = require('./ecovacsCa');
 
 class EcovacsMQTT extends Ecovacs {
     /**
@@ -64,7 +65,8 @@ class EcovacsMQTT extends Ecovacs {
             password: this.secret,
             protocolVersion: 4,
             keepalive: 120,
-            rejectUnauthorized: false
+            ca: ecovacsCa.trustedCertificates(),
+            rejectUnauthorized: true
         });
 
         let ecovacsMQTT = this;

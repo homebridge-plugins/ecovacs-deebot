@@ -796,7 +796,7 @@ class EcovacsAPI extends EventEmitter {
    * @param {string} userToken - the user token
    * @param {ApiDevice} vacuum - the object for the specific device retrieved by the devices dictionary
    * @param {string} [continent] - the continent
-   * @param {Object} [options] - optional transport overrides forwarded to the device session (see {@link EcovacsDeviceSession}); `{serverAddress, serverPort, protocol, rejectUnauthorized}`. The first three are mainly for local testing; `rejectUnauthorized` defaults to `false` because the Ecovacs cloud broker uses a private CA that is not publicly verifiable — set it to `true` only for a local broker whose CA Node can verify
+   * @param {Object} [options] - optional transport overrides forwarded to the device session (see {@link EcovacsDeviceSession}); `{serverAddress, serverPort, protocol, rejectUnauthorized}`. The first three are mainly for local testing; `rejectUnauthorized` defaults to `true` — set it to `false` only for a local broker with a certificate of its own
    * @returns {import('./library/ecovacsDevice')} a corresponding instance of the `EcovacsDevice` class
    */
   getDevice(user, hostname, resource, userToken, vacuum, continent = '', options = {}) {

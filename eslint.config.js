@@ -5,6 +5,7 @@ module.exports = antfu({
   ignores: [
     'stable/**',
     'alpha/**',
+    '!stable/library/ecovacsCa.js',
     '!stable/library/xmpp',
     '!stable/library/xmpp/simple-xmpp.js',
   ],
