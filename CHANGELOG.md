@@ -12,6 +12,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - chore(deps): update chalk to v6, and load it in the way it needs
 - chore(deps): update the xmpp packages, and use them in the new way
 - fix: check the certificate of the ecovacs server before the login token is sent to it
+- feat: update the copy of `1.0.0-alpha` to alpha.26, which renews a login without the password
 
 ## v1.0.1 (2026-12-29)
 

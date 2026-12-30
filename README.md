@@ -17,7 +17,7 @@ The original uses old packages with known security problems. In this copy, `npm 
 | Import | Copy of |
 | --- | --- |
 | `@homebridge-plugins/ecovacs-deebot` | `ecovacs-deebot` 0.9.6-beta.12 |
-| `@homebridge-plugins/ecovacs-deebot/alpha` | `ecovacs-deebot` 1.0.0-alpha.23 |
+| `@homebridge-plugins/ecovacs-deebot/alpha` | `ecovacs-deebot` 1.0.0-alpha.26 |
 
 ## What we changed
 

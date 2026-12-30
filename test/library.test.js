@@ -9,7 +9,7 @@ const NAME = '@homebridge-plugins/ecovacs-deebot'
 describe('the two copies', () => {
   it.each([
     [NAME, 'stable', '0.9.6-beta.12'],
-    [`${NAME}/alpha`, 'alpha', '1.0.0-alpha.23'],
+    [`${NAME}/alpha`, 'alpha', '1.0.0-alpha.26'],
   ])('can load %s', (name, folder, version) => {
     const { EcoVacsAPI, countries } = require(name)
     expect(new EcoVacsAPI('0'.repeat(32), 'nl', 'eu').getVersion()).toBe(version)
