@@ -13,6 +13,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - chore(deps): update the xmpp packages, and use them in the new way
 - fix: check the certificate of the ecovacs server before the login token is sent to it
 - feat: update the copy of `1.0.0-alpha` to alpha.26, which renews a login without the password
+- feat: add the deebot t9+ and t9 power with class dj8zpr
 
 ## v1.0.1 (2026-12-29)
 

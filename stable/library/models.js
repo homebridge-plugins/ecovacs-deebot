@@ -400,6 +400,10 @@ exports.KnownDevices = {
         "name": "DEEBOT T9+",
         "deviceClassLink": "ucn2xe"
     },
+    "dj8zpr": {
+        "name": "DEEBOT T9+",
+        "deviceClassLink": "ucn2xe"
+    },
     "8kwdb4": {
         "name": "DEEBOT T9 AIVI",
         "950type": true,
