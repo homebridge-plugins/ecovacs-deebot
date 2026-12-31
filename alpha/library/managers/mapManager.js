@@ -20,11 +20,12 @@ class MapManager {
 
         // Map State
         this.maps = {};
-        this.mapImages = [];
-        this.mapVirtualBoundaries = [];
-        this.mapVirtualBoundariesResponses = []; // response from vw, mw per mapID
-        this.mapSpotAreaInfos = [];
-        this.mapVirtualBoundaryInfos = [];
+        // By map id. Not lists, as an id from a message can then be the name of something every list has
+        this.mapImages = Object.create(null);
+        this.mapVirtualBoundaries = Object.create(null);
+        this.mapVirtualBoundariesResponses = Object.create(null); // response from vw, mw per mapID
+        this.mapSpotAreaInfos = Object.create(null);
+        this.mapVirtualBoundaryInfos = Object.create(null);
         this.currentMapName = 'unknown';
         this.currentMapMID = '';
         this.currentMapIndex = 0;
