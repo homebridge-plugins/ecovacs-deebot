@@ -20,6 +20,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - test: do not count a late message from the test before
 - chore(deps): update the antfu eslint config to v11, with the rules of the plugins
 - ci: check that the changelog lists each commit, like in the plugins
+- chore: use the same scripts as the plugins
 
 ## v1.0.1 (2026-12-29)
 
