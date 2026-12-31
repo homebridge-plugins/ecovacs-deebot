@@ -59,7 +59,7 @@
     "axios": "^1.23.0",
     "backoff": "^2.3.0",
     "chalk": "^4.1.2",
-    "debug": "^2.6.9",
+    "debug": "^4.4.3",
     "inherits": "^2.0.4",
     "lodash.assign": "^4.2.0",
     "ltx": "^3.1.2",
