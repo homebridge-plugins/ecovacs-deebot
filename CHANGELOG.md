@@ -10,6 +10,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - chore(github): let Dependabot check for updates once a month, with small updates together
 - chore(deps): bump debug from 2.6.9 to 4.4.3 (#2)
 - chore(deps): update chalk to v6, and load it in the way it needs
+- chore(deps): update the xmpp packages, and use them in the new way
 
 ## v1.0.1 (2026-12-29)
 

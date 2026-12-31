@@ -2,7 +2,7 @@
 
 var Session = require('./session')
 var core = require('../../core')
-var JID = core.JID
+var parseJID = core.parseJID
 var Stanza = core.Stanza
 var Element = core.Element
 var inherits = core.inherits
@@ -271,7 +271,7 @@ Client.prototype._handleBindState = function (stanza) {
 
     var bindEl = stanza.getChild('bind', NS_XMPP_BIND)
     if (bindEl && bindEl.getChild('jid')) {
-      this.jid = new JID(bindEl.getChild('jid').getText())
+      this.jid = parseJID(bindEl.getChild('jid').getText())
     }
 
     /* no stream restart, but next feature */
@@ -313,7 +313,7 @@ Client.prototype._handlePreAuthState = function () {
     this.mech.oauth2_token = this.oauth2_token
     this.mech.oauth2_auth = this.oauth2_auth
     this.mech.realm = this.jid.domain // anything?
-    if (this.actAs) this.mech.actAs = this.actAs.user
+    if (this.actAs) this.mech.actAs = this.actAs.local
     this.mech.digest_uri = 'xmpp/' + this.jid.domain
     var authMsg = encode64(this.mech.auth())
     var attrs = this.mech.authAttrs()

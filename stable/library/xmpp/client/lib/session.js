@@ -5,7 +5,7 @@ var EventEmitter = require('events').EventEmitter
 var core = require('../../core')
 var inherits = core.inherits
 var Connection = core.Connection
-var JID = core.JID
+var parseJID = core.parseJID
 var SRV = core.SRV
 var debug = require('debug')('xmpp:client:session')
 
@@ -106,7 +106,7 @@ Session.prototype._performSrvLookup = function (opts) {
 }
 
 Session.prototype.setOptions = function (opts) {
-  this.jid = (typeof opts.jid === 'string') ? new JID(opts.jid) : opts.jid
+  this.jid = (typeof opts.jid === 'string') ? parseJID(opts.jid) : opts.jid
   this.password = opts.password
   this.preferredSaslMechanism = opts.preferredSaslMechanism
   this.api_key = opts.api_key
@@ -115,7 +115,7 @@ Session.prototype.setOptions = function (opts) {
   this.oauth2_auth = opts.oauth2_auth
   this.register = opts.register
   if (typeof opts.actAs === 'string') {
-    this.actAs = new JID(opts.actAs)
+    this.actAs = parseJID(opts.actAs)
   } else {
     this.actAs = opts.actAs
   }
