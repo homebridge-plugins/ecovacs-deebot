@@ -18,6 +18,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - fix: read long messages from a robot without a delay
 - refactor: remove a part of the xmpp client that nothing uses
 - test: do not count a late message from the test before
+- chore(deps): update the antfu eslint config to v11, with the rules of the plugins
 
 ## v1.0.1 (2026-12-29)
 

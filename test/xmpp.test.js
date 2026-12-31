@@ -22,15 +22,12 @@ function answer(socket, text) {
       ? `<bind xmlns='${NS}xmpp-bind'/><session xmlns='${NS}xmpp-session'/>`
       : `<mechanisms xmlns='${NS}xmpp-sasl'><mechanism>PLAIN</mechanism></mechanisms>`
     socket.write(`<?xml version='1.0'?><stream:stream xmlns='jabber:client' xmlns:stream='http://etherx.jabber.org/streams' id='1' from='ecouser.net' version='1.0'><stream:features>${features}</stream:features>`)
-  }
-  else if (text.includes('<auth')) {
+  } else if (text.includes('<auth')) {
     socket.loggedIn = true
     socket.write(`<success xmlns='${NS}xmpp-sasl'/>`)
-  }
-  else if (text.includes('<bind')) {
+  } else if (text.includes('<bind')) {
     socket.write(`<iq type='result' id='${id}'><bind xmlns='${NS}xmpp-bind'><jid>user@ecouser.net/r</jid></bind></iq>`)
-  }
-  else if (text.includes('xmpp-session')) {
+  } else if (text.includes('xmpp-session')) {
     socket.write(`<iq type='result' id='${id}'/>`)
   }
 }
