@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 ### Changed
 
 - docs: add a logo to the readme
+- chore(github): let Dependabot check for updates once a month, with small updates together
 
 ## v1.0.1 (2026-12-29)
 
