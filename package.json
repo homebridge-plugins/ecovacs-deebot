@@ -60,7 +60,7 @@
     "@xmpp/streamparser": "^0.0.6",
     "@xmpp/xml": "^0.14.0",
     "axios": "^1.23.0",
-    "backoff": "^2.3.0",
+    "backoff": "^2.5.0",
     "chalk": "^6.0.1",
     "debug": "^4.4.3",
     "inherits": "^2.0.4",

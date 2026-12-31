@@ -21,6 +21,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - chore(deps): update the antfu eslint config to v11, with the rules of the plugins
 - ci: check that the changelog lists each commit, like in the plugins
 - chore: use the same scripts as the plugins
+- chore(deps): dependency updates
 
 ## v1.0.1 (2026-12-29)
 
