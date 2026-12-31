@@ -1,7 +1,7 @@
 'use strict';
 
 const deebotModels = require('./models');
-const chalk = require('chalk');
+const {default: chalk} = require('chalk');
 
 function formatString(string) {
     if (arguments.length === 0) {

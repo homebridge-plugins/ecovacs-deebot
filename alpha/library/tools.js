@@ -5,7 +5,7 @@ const deebotModels = require('./models');
 const modelTypes = require('./modelTypes');
 const capabilityTypes = require('./capabilityTypes');
 const constants = require('./constants');
-const chalk = require('chalk');
+const {default: chalk} = require('chalk');
 
 /**
  * Replaces `{key}` placeholders in `string` with values from `args`.
