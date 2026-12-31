@@ -65,16 +65,20 @@ beforeEach(async () => {
   received = ''
   bots = []
   vi.spyOn(ecovacsCa, 'trustedCertificates').mockReturnValue([ours.ca])
-  server = tls.createServer((socket) => {
+  const current = tls.createServer((socket) => {
     socket.on('error', () => {})
     socket.on('data', (data) => {
-      received += data
+      // A late message to the server of the test before this one does not count
+      if (server === current) {
+        received += data
+      }
       // An MQTT server accepts a login with these bytes
       if (data[0] === 0x10) {
         socket.write(Buffer.from([0x20, 2, 0, 0]))
       }
     })
   })
+  server = current
   await new Promise(resolve => server.listen(0, 'localhost', resolve))
 })
 

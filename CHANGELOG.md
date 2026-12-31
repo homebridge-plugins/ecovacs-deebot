@@ -17,6 +17,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - fix: keep the maps of a robot apart from other data in the library
 - fix: read long messages from a robot without a delay
 - refactor: remove a part of the xmpp client that nothing uses
+- test: do not count a late message from the test before
 
 ## v1.0.1 (2026-12-29)
 
