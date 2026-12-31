@@ -61,7 +61,7 @@ class Ecovacs extends EventEmitter {
      * @returns {Promise<void>}
      */
     async handleMessagePayload(command, event) {
-        let abbreviatedCmd = command.replace(/^_+|_+$/g, '').replace('Get','').replace('Server', '');
+        let abbreviatedCmd = command.replace(/^_+|(?<!_)_+$/g, '').replace('Get','').replace('Server', '');
         // Incoming MQTT messages
         if (abbreviatedCmd.startsWith('On') && (abbreviatedCmd !== 'OnOff')) {
             abbreviatedCmd = abbreviatedCmd.substring(2);

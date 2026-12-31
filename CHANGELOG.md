@@ -15,6 +15,7 @@ All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented i
 - feat: update the copy of `1.0.0-alpha` to alpha.26, which renews a login without the password
 - feat: add the deebot t9+ and t9 power with class dj8zpr
 - fix: keep the maps of a robot apart from other data in the library
+- fix: read long messages from a robot without a delay
 
 ## v1.0.1 (2026-12-29)
 

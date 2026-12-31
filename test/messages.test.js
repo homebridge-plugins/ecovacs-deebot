@@ -131,3 +131,60 @@ describe('the maps of older robots', () => {
     expect(bot.run).toHaveBeenCalledWith('PullMP', 0)
   })
 })
+
+describe('long messages', () => {
+  const timed = async (run) => {
+    const start = performance.now()
+    await run()
+    return performance.now() - start
+  }
+  const command = `a${'_'.repeat(100000)}b`
+
+  it.each([
+    ['stable', 'stable/library/950type/ecovacsMQTT_JSON.js'],
+    ['stable, older robots', 'stable/library/ecovacs.js'],
+    ['alpha', 'alpha/library/ecovacsMessageDispatcher.js'],
+  ])('does not take long for a long command name in %s', async (_name, file) => {
+    const handler = Object.create(load(file).prototype)
+    const emit = vi.fn()
+    Object.entries({ bot: {}, vacBot: {}, emit }).forEach(([key, value]) => Object.defineProperty(handler, key, { value }))
+    expect(await timed(() => handler.handleMessagePayload(command, {}).catch(() => {}))).toBeLessThan(500)
+    expect(emit).toHaveBeenCalledWith('messageReceived', `${command} => ${command}`)
+  })
+
+  it.each([
+    '_onBattery_',
+    '__onBattery',
+    'onBattery__',
+    'onBattery',
+    'on_Battery',
+  ])('reads the command %s as before', async (name) => {
+    const handler = Object.create(load('stable/library/ecovacs.js').prototype)
+    const emit = vi.fn()
+    Object.assign(handler, { bot: {}, emit })
+    await handler.handleMessagePayload(name, {}).catch(() => {})
+    expect(emit).toHaveBeenCalledWith('messageReceived', `${name} => ${name.replace(/^_+/, '').replace(/_+$/, '')}`)
+  })
+
+  const area = async (p) => {
+    const bot = make(BotOlder)
+    bot.handleCurrentAreaValues({
+      attrs: { p },
+    })
+    return bot.currentCustomAreaValues
+  }
+
+  it('does not take long for a long area', async () => {
+    expect(await timed(() => area(`${'0'.repeat(100000)}x`))).toBeLessThan(500)
+  })
+
+  it.each([
+    ['1,2,3,4', '1.0,2.0,3.0,4.0'],
+    ['-1.52,2.,3.25,-4', '-1.5,2.0,3.3,-4.0'],
+    ['1,2,3', ''],
+    ['1..2,3,4,5', ''],
+    ['.5,1,2,3', ''],
+  ])('reads the area %s as before', async (p, expected) => {
+    expect(await area(p)).toBe(expected)
+  })
+})

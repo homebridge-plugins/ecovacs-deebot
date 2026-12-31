@@ -210,7 +210,7 @@ class EcovacsMessageDispatcher {
      */
     async handleMessagePayload(command, payload) {
         tools.envLogEvent(command, payload);
-        let abbreviatedCommand = command.replace(/^_+|_+$/g, '');
+        let abbreviatedCommand = command.replace(/^_+|(?<!_)_+$/g, '');
         const commandPrefix = this.getCommandPrefix(abbreviatedCommand);
         abbreviatedCommand = abbreviatedCommand.substring(commandPrefix.length);
         if (this.bot.genericCommand) {

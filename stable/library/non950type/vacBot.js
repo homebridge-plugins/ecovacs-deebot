@@ -121,7 +121,7 @@ class VacBot_non950type extends VacBot {
             }
         } else if (payload.attrs.hasOwnProperty('p')) {
             let pValues = payload.attrs['p'];
-            const pattern = /^-?[0-9]+\.?[0-9]*,-?[0-9]+\.?[0-9]*,-?[0-9]+\.?[0-9]*,-?[0-9]+\.?[0-9]*$/;
+            const pattern = /^-?[0-9]+(?:\.[0-9]*)?,-?[0-9]+(?:\.[0-9]*)?,-?[0-9]+(?:\.[0-9]*)?,-?[0-9]+(?:\.[0-9]*)?$/;
             if (pattern.test(pValues)) {
                 const x1 = parseFloat(pValues.split(",")[0]).toFixed(1);
                 const y1 = parseFloat(pValues.split(",")[1]).toFixed(1);
