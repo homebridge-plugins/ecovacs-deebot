@@ -2,6 +2,12 @@
 
 All notable changes to `@homebridge-plugins/ecovacs-deebot` will be documented in this file.
 
+## v1.0.2 (Pending Release)
+
+### Changed
+
+- docs: add a logo to the readme
+
 ## v1.0.1 (2026-12-29)
 
 ### Changed

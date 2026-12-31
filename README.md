@@ -1,3 +1,7 @@
+<p align="center">
+   <a href="https://github.com/homebridge-plugins/ecovacs-deebot"><img alt="ecovacs-deebot" src="https://raw.githubusercontent.com/homebridge-plugins/ecovacs-deebot/latest/branding/Ecovacs-Deebot.png" width="600px"></a>
+</p>
+
 # @homebridge-plugins/ecovacs-deebot
 
 The library that [Homebridge Ecovacs](https://github.com/homebridge-plugins/homebridge-ecovacs) uses to talk to Ecovacs Deebot and Yeedi robots.
