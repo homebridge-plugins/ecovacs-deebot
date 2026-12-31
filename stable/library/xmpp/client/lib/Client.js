@@ -12,9 +12,7 @@ var Plain = require('./authentication/plain')
 var DigestMD5 = require('./authentication/digestmd5')
 var XOAuth2 = require('./authentication/xoauth2')
 var External = require('./authentication/external')
-var exec = require('child_process').exec
 var debug = require('debug')('xmpp:client')
-var path = require('path')
 
 var NS_CLIENT = 'jabber:client'
 var NS_REGISTER = 'jabber:iq:register'
@@ -73,10 +71,6 @@ if (typeof atob === 'function') {
  *   actAs: String (optional) - if admin user act on behalf of another user (just user)
  *   disallowTLS: Boolean (optional) - prevent upgrading the connection to a secure one via TLS
  *   preferred: String (optional) - Preferred SASL mechanism to use
- *   bosh.url: String (optional) - BOSH endpoint to use
- *   bosh.prebind: Function(error, data) (optional) - Just prebind a new BOSH session for browser client use
- *            error String - Result of XMPP error. Ex : [Error: XMPP authentication failure]
- *            data Object - Result of XMPP BOSH connection.
  *
  * Examples:
  *   var cl = new xmpp.Client({
@@ -88,17 +82,6 @@ if (typeof atob === 'function') {
  *       oauth2_token: 'xxxx.xxxxxxxxxxx', // from OAuth2
  *       oauth2_auth: 'http://www.google.com/talk/protocol/auth',
  *       host: 'talk.google.com'
- *   })
- *   var prebind = new xmpp.Client({
- *       jid: "me@example.com",
- *       password: "secret",
- *       bosh: {
- *           url: "http://example.com/http-bind",
- *           prebind: function(error, data) {
- *               if (error) {}
- *               res.send({ rid: data.rid, sid: data.sid })
- *           }
- *       }
  *   })
  *
  * Example SASL EXTERNAL:
@@ -131,9 +114,6 @@ inherits(Client, Session)
 Client.NS_CLIENT = NS_CLIENT
 
 Client.prototype.connect = function () {
-  if (this.options.bosh && this.options.bosh.prebind) {
-    return this._connectViaBosh()
-  }
   this._useStandardConnect()
 }
 
@@ -173,37 +153,6 @@ Client.prototype._useStandardConnect = function () {
 
   var mechs = sasl.detectMechanisms(this.options, this.availableSaslMechanisms)
   this.availableSaslMechanisms = mechs
-}
-
-Client.prototype._connectViaBosh = function () {
-  debug('load bosh prebind')
-  var cb = this.options.bosh.prebind
-  delete this.options.bosh.prebind
-  var cmd = 'node ' + path.join(__dirname, 'prebind.js') + ' ' + encodeURI(JSON.stringify(this.options))
-  exec(
-    cmd,
-    function (error, stdout, stderr) {
-      if (error) {
-        cb(error, null)
-      } else {
-        var r = stdout.match(/rid:+[ 0-9]*/i)
-        var s = stdout.match(/sid:+[ a-z+'"-_A-Z+0-9]*/i)
-        if (!r || !s) {
-          return cb(stderr)
-        }
-        r = (r[0].split(':'))[1].trim()
-
-        s = (s[0].split(':'))[1]
-          .replace("'", '')
-          .replace("'", '')
-          .trim()
-        if (r && s) {
-          return cb(null, { rid: r, sid: s })
-        }
-        cb(stderr)
-      }
-    }
-  )
 }
 
 Client.prototype.onStanza = function (stanza) {
